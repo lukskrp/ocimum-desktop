@@ -35,7 +35,13 @@ unbuilt, so changes taken from Cinnamon still apply cleanly.
 - Session names: "Ocimum Desktop" (session ids unchanged)
 - X11 only (XLibre); the background daemon is built with OTK instead of GTK 4
 - System Info shows "Ocimum Desktop <version> (based on Cinnamon)"
-- Basil-leaf logo (`ocimum-symbolic`, `ocimum`), used for the menu button
+- Basil-leaf logo (`ocimum-symbolic`, `ocimum`)
+- TulsiOS start button for the menu: `tulsi-start` (full colour, the default, works on
+  light and dark panels) and `tulsi-start-white` (for dark panels)
+- Default wallpaper "Tulsi Leaf" (`backgrounds/ocimum/tulsios-leaf.png`), listed in
+  System Settings → Backgrounds through `cinnamon-background-properties/ocimum.xml`;
+  the Backgrounds page reads those lists from every XDG system data dir, not only
+  `/usr/share`
 - Software Center and Assistant pinned to the panel by default; the terminal launcher is
   GNOME Terminal (upstream 6.8 pins Velocitty, which TulsiOS does not ship yet)
 

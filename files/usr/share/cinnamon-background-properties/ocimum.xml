@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<!-- Ocimum Desktop wallpapers, listed in System Settings > Backgrounds. -->
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Tulsi Leaf</name>
+    <filename>/usr/share/backgrounds/ocimum/tulsios-leaf.png</filename>
+    <options>zoom</options>
+  </wallpaper>
+</wallpapers>

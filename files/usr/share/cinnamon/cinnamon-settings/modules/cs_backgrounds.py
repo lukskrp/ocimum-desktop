@@ -841,11 +841,16 @@ class Module:
     def get_system_backgrounds(self):
         picture_list = []
         folder_list = []
-        properties_dir = "/usr/share/cinnamon-background-properties"
         backgrounds = []
-        if os.path.exists(properties_dir):
-            for i in os.listdir(properties_dir):
-                if i.endswith(".xml"):
+        # Ocimum: every system data dir, not only /usr/share (TulsiOS has no /usr/share).
+        seen = set()
+        for data_dir in GLib.get_system_data_dirs():
+            properties_dir = os.path.join(data_dir, "cinnamon-background-properties")
+            if not os.path.isdir(properties_dir):
+                continue
+            for i in sorted(os.listdir(properties_dir)):
+                if i.endswith(".xml") and i not in seen:
+                    seen.add(i)
                     xml_path = os.path.join(properties_dir, i)
                     display_name = i.replace(".xml", "").replace("-", " ").replace("_", " ").split(" ")[-1].capitalize()
                     icon = "xsi-wallpaper-symbolic"
@@ -858,6 +863,9 @@ class Module:
                     if display_name == "Linuxmint":
                         display_name = "Linux Mint"
                         icon = "linuxmint-logo-badge-symbolic"
+                        order = 0
+                    if display_name == "Ocimum":
+                        icon = "ocimum-symbolic"
                         order = 0
                     backgrounds.append([[False, icon, display_name, xml_path, BACKGROUND_COLLECTION_TYPE_XML], display_name, order])
 
