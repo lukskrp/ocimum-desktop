@@ -226,13 +226,17 @@ var CinnamonDBus = class {
         let list = null;
         let res = [];
 
+        // Ocimum: only xlets with a live instance. Every enabled definition used to be
+        // listed, so System Settings never saw an applet or desklet that failed to load.
         if (type === 'applet') {
             for (let i = 0; i < AppletManager.definitions.length; i++) {
-                res.push(AppletManager.definitions[i].uuid);
+                if (AppletManager.definitions[i].applet != null)
+                    res.push(AppletManager.definitions[i].uuid);
             }
         } else if (type === 'desklet') {
             for (let i = 0; i < DeskletManager.definitions.length; i++) {
-                res.push(DeskletManager.definitions[i].uuid);
+                if (DeskletManager.definitions[i].desklet != null)
+                    res.push(DeskletManager.definitions[i].uuid);
             }
         } else {
             for (let i = 0; i < ExtensionSystem.runningExtensions.length; i++) {
