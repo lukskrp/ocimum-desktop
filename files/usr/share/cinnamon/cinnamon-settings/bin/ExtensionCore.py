@@ -18,6 +18,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 from xapp.SettingsWidgets import SettingsPage, SettingsWidget, SettingsLabel
 
+# As bin.ExtensionCore (System Settings) and as ExtensionCore (spices' own scripts).
+try:
+    from . import OcimumSpiceHelp
+except ImportError:
+    import OcimumSpiceHelp
+
 home = os.path.expanduser('~')
 
 SHOW_ALL = 0
@@ -677,15 +683,56 @@ class ManageSpicesPage(SettingsPage):
         self.update_button_states()
 
     def update_status(self, *args):
+        broken = []
         for row in self.extension_rows:
             enabled = self.spices.get_enabled(row.uuid)
             row.set_enabled(enabled)
             if enabled and not self.spices.get_is_running(row.uuid) and self.collection_type != 'action':
-                row.add_status('error', 'xsi-dialog-error-symbolic', _("Something went wrong while loading %s. Please make sure you are using the latest version, and then report the issue to its developer.") % row.uuid)
+                if row.writable:
+                    # Ocimum: a downloaded spice, most likely made for Mint (OcimumSpiceHelp).
+                    row.add_status('error', 'xsi-dialog-error-symbolic', OcimumSpiceHelp.row_tooltip(self.collection_type, row.name))
+                    broken.append(row)
+                else:
+                    row.add_status('error', 'xsi-dialog-error-symbolic', _("Something went wrong while loading %s. Please make sure you are using the latest version, and then report the issue to its developer.") % row.uuid)
             else:
                 row.remove_status('error')
 
+        self.show_broken_note(broken)
         self.update_button_states()
+
+    def show_broken_note(self, rows):
+        """Ocimum: above the list, why downloaded spices may not load on TulsiOS, and
+        an agent to make them work the TulsiOS way."""
+        old = self.infobar_holder.get_child()
+        if old is not None:
+            old.destroy()
+        if not rows:
+            return
+        bar = Gtk.InfoBar(message_type=Gtk.MessageType.WARNING)
+        label = Gtk.Label(label=OcimumSpiceHelp.infobar_text(self.collection_type, [r.name for r in rows]))
+        label.set_line_wrap(True)
+        label.set_xalign(0.0)
+        label.set_max_width_chars(80)
+        bar.get_content_area().add(label)
+
+        assistant = GLib.find_program_in_path('ocimum-assistant')
+        software_center = GLib.find_program_in_path('ocimum-software-center')
+        request = OcimumSpiceHelp.agent_request(
+            self.collection_type, [(r.name, r.uuid, r.description) for r in rows])
+        if assistant:
+            bar.add_button(_("Ask the Assistant"), 1)
+        if software_center:
+            bar.add_button(_("AI Agents…"), 2)
+
+        def on_response(_bar, response):
+            if response == 1:
+                subprocess.Popen([assistant, '--ask', request])
+            elif response == 2:
+                subprocess.Popen([software_center, '--page', 'ai'])
+
+        bar.connect('response', on_response)
+        self.infobar_holder.add(bar)
+        bar.show_all()
 
     def on_page_map(self, *args):
         self.search_entry.grab_focus()
