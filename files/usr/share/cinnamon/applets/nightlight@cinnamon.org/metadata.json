@@ -1,5 +1,5 @@
 {
-    "description": "Activate/deactivate Night Light mode.",
+    "description": "Night Light, its warmth and schedule, and each display's brightness and gamma. Screenshots keep their true colours.",
     "icon": "cs-nightlight",
     "max-instances": "1",
     "hide-configuration": true,
