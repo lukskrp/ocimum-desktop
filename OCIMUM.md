@@ -43,9 +43,13 @@ unbuilt, so changes taken from Cinnamon still apply cleanly.
   System Settings → Backgrounds through `cinnamon-background-properties/ocimum.xml`;
   the Backgrounds page reads those lists from every XDG system data dir, not only
   `/usr/share`
-- Panel defaults: the Panel Launchers applet starts Files, the browser and GNOME Terminal
-  (upstream 6.8 has Velocitty, which TulsiOS does not ship yet); the window list pins
+- Panel defaults: the Panel Launchers applet starts Files, the browser and Velocitty
+  (as upstream 6.8; TulsiOS ships Linux Mint 27's apps, ADR 0068); the window list pins
   the Software Center and the Assistant, so nothing shows twice
+- Favorites: Clockenstein's Calendar instead of GNOME Calendar (as upstream's
+  `1846d86`)
+- The calendar server falls back to Clockenstein when `calendar-backend` is `eds` but
+  Evolution Data Server isn't installed (TulsiOS doesn't install it)
 
 Theme, wallpaper and keyboard shortcuts are TulsiOS defaults, set by its NixOS modules,
 not here.

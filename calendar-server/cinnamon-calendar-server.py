@@ -146,8 +146,15 @@ class CalendarServer(Gio.Application):
 
         self.zone = None
         if self.backend == "eds":
-            load_eds()
-            self.update_timezone()
+            # Ocimum: EDS is optional (TulsiOS doesn't install it). Without its
+            # typelibs, Clockenstein serves the applet instead of nothing.
+            try:
+                load_eds()
+            except (ValueError, ImportError) as e:
+                logging.warning("calendar-backend is 'eds', but Evolution Data Server isn't installed (%s): using clockenstein", e)
+                self.backend = "clockenstein"
+            else:
+                self.update_timezone()
 
         try:
             self.session_bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)

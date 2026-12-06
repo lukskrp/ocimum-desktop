@@ -5,7 +5,7 @@
     },
     "launcherList": {
         "type": "generic",
-        "default": ["nemo.desktop", "firefox.desktop", "org.gnome.Terminal.desktop"]
+        "default": ["nemo.desktop", "firefox.desktop", "org.x.velocitty.desktop"]
     },
     "allow-dragging": {
         "type": "switch",
