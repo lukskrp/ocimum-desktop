@@ -5,3 +5,4 @@ Exec=cinnamon-session-cinnamon --wayland
 TryExec=@bindir@/cinnamon
 Icon=
 Type=Application
+DesktopNames=X-Cinnamon
